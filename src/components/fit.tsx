@@ -11,7 +11,7 @@ export function Fit({ colors, fonts }: { colors: typeof defaultTheme.colors; fon
   return (
     <section data-section="fit" className="px-6 pb-14 md:px-8">
       <div className="mx-auto w-full max-w-[640px]">
-        <SectionLabel accent={colors.accent} muted={colors.muted}>Who this is for</SectionLabel>
+        <SectionLabel muted={colors.muted}>Who this is for</SectionLabel>
         <h2 className="text-[30px] md:text-[40px] lg:text-[48px] mt-3 mb-5 leading-[1.15]" style={{
           fontFamily: fonts.headline,
           fontWeight: 500, color: colors.fg,

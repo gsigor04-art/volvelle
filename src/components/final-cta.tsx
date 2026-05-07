@@ -6,7 +6,7 @@ export function FinalCTA({ colors, fonts, ctaPressed, onCTA }: { colors: typeof 
   return (
     <section data-section="cta" className="px-6 pt-2 pb-0 md:px-8 md:pt-6">
       <div className="mx-auto w-full max-w-[640px]">
-        <SectionLabel accent={colors.accent} muted={colors.muted}>Get started</SectionLabel>
+        <SectionLabel muted={colors.muted}>Get started</SectionLabel>
         <h2 className="text-[34px] md:text-[44px] lg:text-[52px] mt-3.5 mb-5 leading-[1.1]" style={{
           fontFamily: fonts.headline,
           fontWeight: 500, color: colors.fg, letterSpacing: '-0.01em',

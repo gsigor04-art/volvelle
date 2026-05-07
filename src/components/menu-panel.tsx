@@ -25,7 +25,7 @@ export function MenuPanel({ open, onClose, onJump, colors, fonts }: { open: bool
       }}>
       <div className="mx-auto w-full max-w-[640px]">
         <div style={{ padding: '24px 20px 0' }} className="md:px-8">
-          <SectionLabel accent={colors.accent} muted={colors.muted}>Sections</SectionLabel>
+          <SectionLabel muted={colors.muted}>Sections</SectionLabel>
         </div>
         <div style={{ marginTop: 16 }}>
           {items.map((item, i) => (
@@ -38,7 +38,7 @@ export function MenuPanel({ open, onClose, onJump, colors, fonts }: { open: bool
                 fontFamily: fonts.headline, fontSize: 22, fontWeight: 500,
                 color: colors.fg,
                 borderBottom: i === items.length - 1 ? `1px solid ${colors.border}` : 'none',
-                // @ts-ignore
+                // @ts-expect-error - Custom CSS variable for Tailwind
                 '--tw-ring-color': colors.accent,
               }}>
               <span style={{

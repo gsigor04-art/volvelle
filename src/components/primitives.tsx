@@ -1,7 +1,7 @@
 import React from 'react';
 import { defaultTheme } from '@/lib/theme';
 
-export function SectionLabel({ children, accent, muted }: { children: React.ReactNode; accent: string; muted: string }) {
+export function SectionLabel({ children, muted }: { children: React.ReactNode; muted: string }) {
   return (
     <div style={{
       fontFamily: '"Lato", system-ui, sans-serif',
@@ -34,7 +34,7 @@ export function CTA({ children, accent, onClick, pressed, full = true }: { child
         transition: 'background 120ms ease, transform 80ms ease',
         transform: pressed ? 'scale(0.985)' : 'scale(1)',
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
-        // @ts-ignore
+        // @ts-expect-error - Custom CSS variable for Tailwind
         '--tw-ring-color': accent,
       }}>
       {children}

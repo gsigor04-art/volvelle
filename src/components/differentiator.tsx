@@ -6,7 +6,7 @@ export function Differentiator({ colors, fonts }: { colors: typeof defaultTheme.
   return (
     <section data-section="why" className="px-6 pb-14 md:px-8">
       <div className="mx-auto w-full max-w-[640px]">
-        <SectionLabel accent={colors.accent} muted={colors.muted}>Why different</SectionLabel>
+        <SectionLabel muted={colors.muted}>Why different</SectionLabel>
         <div style={{
           marginTop: 20,
           background: colors.surface,

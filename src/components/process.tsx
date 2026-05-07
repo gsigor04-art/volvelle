@@ -12,7 +12,7 @@ export function Process({ colors, fonts }: { colors: typeof defaultTheme.colors;
   return (
     <section data-section="process" className="px-6 pb-14 md:px-8">
       <div className="mx-auto w-full max-w-[640px]">
-        <SectionLabel accent={colors.accent} muted={colors.muted}>How I work</SectionLabel>
+        <SectionLabel muted={colors.muted}>How I work</SectionLabel>
         <h2 className="text-[30px] md:text-[40px] lg:text-[48px] mt-3 mb-5 leading-[1.15]" style={{
           fontFamily: fonts.headline,
           fontWeight: 500, color: colors.fg,
