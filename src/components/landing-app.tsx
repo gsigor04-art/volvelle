@@ -18,6 +18,7 @@ export function LandingApp() {
   const [pressedHero, setPressedHero] = useState(false);
   const [pressedFinal, setPressedFinal] = useState(false);
   const [toast, setToast] = useState(false);
+  const [totalH, setTotalH] = useState(1);
   const [scrollY, setScrollY] = useState(0);
 
   const colors = defaultTheme.colors;
@@ -38,19 +39,25 @@ export function LandingApp() {
       const y = el.getBoundingClientRect().top + window.scrollY - 70;
       window.scrollTo({ top: y, behavior: 'smooth' });
     }
+    setMenuOpen(false); // Close menu if open
   };
 
   useEffect(() => {
+    const calc = () => setTotalH(Math.max(1, document.documentElement.scrollHeight - window.innerHeight));
+    calc();
     const onScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', calc);
     // Initial call
     onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', calc);
+    };
   }, []);
 
   // Reading progress (subtle bar under nav)
-  const totalH = typeof document !== 'undefined' ? document.documentElement.scrollHeight - window.innerHeight : 1;
-  const progress = Math.max(0, Math.min(1, scrollY / Math.max(1, totalH)));
+  const progress = Math.max(0, Math.min(1, scrollY / totalH));
 
   return (
     <div style={{
@@ -59,7 +66,7 @@ export function LandingApp() {
       fontFamily: '"Lato", system-ui, sans-serif',
       WebkitFontSmoothing: 'antialiased',
     }}>
-      <TopNav onMenu={() => setMenuOpen(o => !o)} menuOpen={menuOpen} colors={colors} />
+      <TopNav onMenu={() => setMenuOpen(o => !o)} menuOpen={menuOpen} colors={colors} onJump={jumpTo} ctaPressed={pressedHero} onCTA={() => handleCTA('hero')} />
       
       {/* Reading progress */}
       <div style={{

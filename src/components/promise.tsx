@@ -13,7 +13,7 @@ export function Promise({ colors, fonts, cardStyle }: { colors: typeof defaultTh
   
   return (
     <section data-section="promise" className="px-6 pb-14 md:px-8">
-      <div className="mx-auto w-full max-w-[640px]">
+      <div className="mx-auto w-full max-w-[680px]">
         <SectionLabel muted={colors.muted}>What you get</SectionLabel>
         <h2 className="text-[30px] md:text-[40px] lg:text-[48px] mt-3 mb-5 leading-[1.15]" style={{
           fontFamily: fonts.headline,

@@ -5,7 +5,7 @@ import { defaultTheme } from '@/lib/theme';
 export function Hero({ colors, fonts, ctaPressed, onCTA }: { colors: typeof defaultTheme.colors; fonts: typeof defaultTheme.fonts; ctaPressed: boolean; onCTA: () => void }) {
   return (
     <section data-section="hero" className="px-6 pt-16 pb-14 md:px-8">
-      <div className="mx-auto w-full max-w-[640px]">
+      <div className="mx-auto w-full max-w-[680px]">
         <SectionLabel muted={colors.muted}>Independent AI Engineer</SectionLabel>
         <h1 className="mt-5 text-[40px] leading-[1.08] md:text-[56px] lg:text-[72px]" style={{
           fontFamily: fonts.headline,
