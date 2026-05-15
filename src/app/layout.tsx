@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Playfair_Display, Lato } from "next/font/google";
 import "./globals.css";
+import { MotionProviders } from "@/components/motion-providers";
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -48,7 +49,7 @@ export default function RootLayout({
         {/* TODO: Add Plausible Analytics */}
       </head>
       <body className="antialiased font-sans" suppressHydrationWarning>
-        {children}
+        <MotionProviders>{children}</MotionProviders>
       </body>
     </html>
   );
