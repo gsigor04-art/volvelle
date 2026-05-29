@@ -111,7 +111,7 @@ export function FinalCTA({ colors, fonts, ctaPressed, onCTA }: { colors: typeof 
           </motion.div>
 
           <Reveal as="div" variants={fadeUpSm}>
-            {/* TODO: connect to Calendly / form provider */}
+            {/* Booking URL is configured in src/lib/config.ts (BOOKING_URL). */}
             <CTA accent={colors.accent} pressed={ctaPressed} onClick={onCTA} full={false} shimmer magnetic>
               Book Free Audit
             </CTA>

@@ -13,7 +13,7 @@ import { Process } from './process';
 import { Differentiator } from './differentiator';
 import { UseCases } from './use-cases';
 import { FinalCTA } from './final-cta';
-import { Toast } from './toast';
+import { BOOKING_URL } from '@/lib/config';
 
 type LenisWindow = Window & { __lenis?: Lenis };
 
@@ -21,7 +21,6 @@ export function LandingApp() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [pressedHero, setPressedHero] = useState(false);
   const [pressedFinal, setPressedFinal] = useState(false);
-  const [toast, setToast] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   const [activeSection, setActiveSection] = useState('hero');
@@ -38,11 +37,15 @@ export function LandingApp() {
     restDelta: 0.001,
   });
 
-  const handleCTA = (which: 'hero' | 'final') => {
+  // Open the real booking page. Brief press feedback, then navigate.
+  // No success UI is shown here — the booking tool owns confirmation, so we
+  // never claim a request landed when it hasn't.
+  const openBooking = (which: 'hero' | 'final') => {
     if (which === 'hero') { setPressedHero(true); setTimeout(() => setPressedHero(false), 180); }
     if (which === 'final') { setPressedFinal(true); setTimeout(() => setPressedFinal(false), 180); }
-    setToast(true);
-    setTimeout(() => setToast(false), 2400);
+    if (typeof window !== 'undefined') {
+      window.open(BOOKING_URL, '_blank', 'noopener,noreferrer');
+    }
   };
 
   const jumpTo = (id: string) => {
@@ -97,7 +100,7 @@ export function LandingApp() {
         colors={colors}
         onJump={jumpTo}
         ctaPressed={pressedHero}
-        onCTA={() => handleCTA('hero')}
+        onCTA={() => openBooking('hero')}
         scrolled={scrolled}
       />
 
@@ -121,16 +124,14 @@ export function LandingApp() {
       <MenuPanel open={menuOpen} onClose={() => setMenuOpen(false)} onJump={jumpTo} colors={colors} fonts={fonts} />
 
       <main>
-        <Hero colors={colors} fonts={fonts} ctaPressed={pressedHero} onCTA={() => handleCTA('hero')} activeSection={activeSection} />
+        <Hero colors={colors} fonts={fonts} ctaPressed={pressedHero} onCTA={() => openBooking('hero')} activeSection={activeSection} />
         <PromiseSection colors={colors} fonts={fonts} cardStyle={defaultTheme.cardStyle} />
         <Fit colors={colors} fonts={fonts} />
         <Process colors={colors} fonts={fonts} />
         <Differentiator colors={colors} fonts={fonts} />
         <UseCases colors={colors} fonts={fonts} />
-        <FinalCTA colors={colors} fonts={fonts} ctaPressed={pressedFinal} onCTA={() => handleCTA('final')} />
+        <FinalCTA colors={colors} fonts={fonts} ctaPressed={pressedFinal} onCTA={() => openBooking('final')} />
       </main>
-
-      <Toast visible={toast} colors={colors} />
     </div>
   );
 }

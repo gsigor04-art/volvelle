@@ -8,16 +8,16 @@ export function MenuPanel({ open, onClose, onJump, colors, fonts }: { open: bool
     { id: 'fit', label: 'Who This Is For' },
     { id: 'process', label: 'How I Work' },
     { id: 'why', label: 'Why Different' },
-    { id: 'cases', label: 'Use Cases' },
+    { id: 'use-cases', label: 'Use Cases' },
     { id: 'cta', label: 'Book an Audit' },
   ];
   return (
     <nav
       id="menu-panel"
       role="navigation"
-      className="absolute left-0 right-0 bottom-0 z-40 transition-all duration-[220ms] ease-out motion-reduce:transition-none motion-reduce:transform-none"
+      className="fixed left-0 right-0 bottom-0 z-40 transition-all duration-[220ms] ease-out motion-reduce:transition-none motion-reduce:transform-none"
       style={{
-        top: 53, // below nav
+        top: 53, // below the sticky nav; fixed so the panel tracks the viewport even when opened mid-scroll
         background: colors.bg,
         pointerEvents: open ? 'auto' : 'none',
         opacity: open ? 1 : 0,

@@ -39,3 +39,8 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local scratch / experiments (kept on disk, never committed)
+/scratch/
+/out.html
+/test-*.js
